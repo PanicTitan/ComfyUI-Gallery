@@ -149,6 +149,8 @@ class FileSystemMonitor:
             patterns = [f"*{ext}" if ext.startswith('.') else f"*.{ext}" for ext in self.extensions]
         else:
             patterns = ["*"]
+        # watchdog 7 matches "*.png" only at the top of the watched folder
+        patterns += ["**/" + p for p in patterns]
 
         self.event_handler = GalleryEventHandler(base_path=base_path, patterns=patterns, debounce_interval=0.5, extensions=self.extensions, deduplicate_symlinks=self.deduplicate_symlinks)
 
